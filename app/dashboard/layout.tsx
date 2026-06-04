@@ -1,54 +1,58 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
-import { ShoppingBag, LayoutDashboard, Package, CheckSquare, Gift, LogOut, User } from 'lucide-react'
+import Image from 'next/image'
+import { LayoutDashboard, Package, CheckSquare, Gift, LogOut, User } from 'lucide-react'
 import { useAuthStore } from '@/store/auth'
 import { cn } from '@/lib/utils'
 import api from '@/lib/api'
 import toast from 'react-hot-toast'
 
 const navItems = [
-  { href: '/dashboard',          label: 'Dashboard',  icon: LayoutDashboard },
-  { href: '/dashboard/donasi',   label: 'Donasi Saya', icon: Package },
-  { href: '/dashboard/checkin',  label: 'Check-in',   icon: CheckSquare },
-  { href: '/dashboard/reward',   label: 'Reward',     icon: Gift },
+  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/dashboard/donasi', label: 'Donasi Saya', icon: Package },
+  { href: '/dashboard/checkin', label: 'Check-in', icon: CheckSquare },
+  { href: '/dashboard/reward', label: 'Reward', icon: Gift },
 ]
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const router   = useRouter()
+  const router = useRouter()
   const pathname = usePathname()
-  const { user, isLoggedIn, clearAuth } = useAuthStore()
+  const { user, token, clearAuth } = useAuthStore()
+  const [checked, setChecked] = useState(false)
 
   useEffect(() => {
-    if (!isLoggedIn()) {
+    if (!token) {
       router.replace('/auth/login')
+      return
     }
-  }, [isLoggedIn, router])
+    setChecked(true)
+  }, [token, router])
 
   const handleLogout = async () => {
-    try { await api.post('/auth/logout') } catch {}
+    try { await api.post('/auth/logout') } catch { }
     clearAuth()
     router.push('/')
     toast.success('Sampai jumpa!')
   }
 
-  if (!isLoggedIn()) return null
+  if (!checked) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-stone-50">
+        <div className="animate-pulse text-sm text-earth-400">Memuat...</div>
+      </div>
+    )
+  }
 
   return (
     <div className="flex min-h-screen bg-stone-50">
-      {/* Sidebar */}
-      <aside className="w-64 bg-white border-r border-earth-100 flex flex-col shadow-sm shrink-0">
+      <aside className="w-64 bg-white border-r border-earth-100 flex flex-col shadow-sm shrink-0 fixed h-full">
         {/* Logo */}
         <div className="p-6 border-b border-earth-100">
           <Link href="/" className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-xl bg-brand-500 flex items-center justify-center">
-              <ShoppingBag className="h-4 w-4 text-white" />
-            </div>
-            <span className="font-display font-bold text-earth-900">
-              Sepatu<span className="text-brand-500">Donasi</span>
-            </span>
+            <Image src="/favicon.ico" alt="Sepatu Donasi" width={32} height={32} className="rounded-lg" />
           </Link>
         </div>
 
@@ -84,11 +88,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           ))}
         </nav>
 
-        {/* Logout */}
         <div className="p-4 border-t border-earth-100">
           <button
             onClick={handleLogout}
-            className="flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 transition-colors"
+            className="flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50 transition-colors"
           >
             <LogOut className="h-4 w-4" />
             Logout
@@ -96,8 +99,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </div>
       </aside>
 
-      {/* Main */}
-      <main className="flex-1 overflow-auto">
+      <main className="flex-1 ml-64 min-h-screen overflow-auto">
         {children}
       </main>
     </div>

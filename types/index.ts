@@ -31,6 +31,7 @@ export interface Donation {
   kondisi: number
   deskripsi: string | null
   foto_url: string | null
+  foto_bukti_url?: string | null
   metode_pengiriman: 'antar_langsung' | 'ekspedisi'
   nama_ekspedisi: string | null
   no_resi: string | null
@@ -56,6 +57,7 @@ export interface Reward {
   kode_kupon?: string
   nilai: string | null
   sudah_diklaim?: boolean
+  unique_code?: string | null
   berlaku_dari: string | null
   berlaku_sampai: string | null
 }

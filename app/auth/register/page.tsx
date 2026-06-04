@@ -6,7 +6,8 @@ import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Eye, EyeOff, ShoppingBag, Loader2, CheckCircle } from 'lucide-react'
+import { Eye, EyeOff, Loader2, CheckCircle } from 'lucide-react'
+import Image from 'next/image'
 import toast from 'react-hot-toast'
 import api from '@/lib/api'
 import { useAuthStore } from '@/store/auth'
@@ -60,18 +61,18 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen flex">
       {/* Left panel */}
-      <div className="hidden lg:flex lg:w-5/12 bg-gradient-to-br from-brand-600 to-brand-800 flex-col items-center justify-center p-12 text-white">
-        <ShoppingBag className="h-14 w-14 text-brand-200 mb-6" />
+      <div className="hidden lg:flex lg:w-5/12 bg-gradient-to-br from-brand-700 to-brand-600 flex-col items-center justify-center p-12 text-white">
+        <Image src="/favicon.ico" alt="Sepatu Donasi" width={56} height={56} className="rounded-xl mb-6" />
         <h1 className="font-display text-3xl font-bold mb-4 text-center">
           Bergabung & Mulai Berbagi
         </h1>
-        <p className="text-brand-100 text-center mb-8 leading-relaxed">
+        <p className="text-brand-200 text-center mb-8 leading-relaxed">
           Buat akun gratis dan mulai perjalanan donasi kamu hari ini.
         </p>
         <ul className="space-y-3 w-full max-w-xs">
           {benefits.map((b) => (
             <li key={b} className="flex items-center gap-3 text-sm text-brand-100">
-              <CheckCircle className="h-4 w-4 text-brand-300 flex-shrink-0" />
+              <CheckCircle className="h-4 w-4 text-accent-400 flex-shrink-0" />
               {b}
             </li>
           ))}
@@ -82,12 +83,7 @@ export default function RegisterPage() {
       <div className="flex-1 flex items-center justify-center px-4 py-12 bg-stone-50 overflow-y-auto">
         <div className="w-full max-w-md">
           <div className="lg:hidden flex items-center gap-2 mb-8">
-            <div className="h-9 w-9 rounded-xl bg-brand-500 flex items-center justify-center">
-              <ShoppingBag className="h-5 w-5 text-white" />
-            </div>
-            <span className="font-display font-bold text-earth-900 text-xl">
-              Sepatu<span className="text-brand-500">Donasi</span>
-            </span>
+            <Image src="/favicon.ico" alt="Sepatu Donasi" width={36} height={36} className="rounded-lg" />
           </div>
 
           <div className="card p-8 shadow-lg">

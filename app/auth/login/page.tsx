@@ -6,7 +6,8 @@ import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Eye, EyeOff, ShoppingBag, Loader2 } from 'lucide-react'
+import { Eye, EyeOff, Loader2 } from 'lucide-react'
+import Image from 'next/image'
 import toast from 'react-hot-toast'
 import api from '@/lib/api'
 import { useAuthStore } from '@/store/auth'
@@ -44,8 +45,8 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex">
       {/* Left panel — dekoratif */}
-      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-earth-950 via-earth-900 to-brand-900 flex-col items-center justify-center p-12 text-white">
-        <ShoppingBag className="h-16 w-16 text-brand-400 mb-6" />
+      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-brand-800 via-brand-700 to-brand-600 flex-col items-center justify-center p-12 text-white">
+        <Image src="/favicon.ico" alt="Sepatu Donasi" width={64} height={64} className="rounded-xl mb-6" />
         <h1 className="font-display text-4xl font-bold mb-4 text-center">
           Selamat Datang Kembali
         </h1>
@@ -59,12 +60,7 @@ export default function LoginPage() {
         <div className="w-full max-w-md">
           {/* Mobile logo */}
           <div className="lg:hidden flex items-center gap-2 mb-8">
-            <div className="h-9 w-9 rounded-xl bg-brand-500 flex items-center justify-center">
-              <ShoppingBag className="h-5 w-5 text-white" />
-            </div>
-            <span className="font-display font-bold text-earth-900 text-xl">
-              Sepatu<span className="text-brand-500">Donasi</span>
-            </span>
+            <Image src="/favicon.ico" alt="Sepatu Donasi" width={36} height={36} className="rounded-lg" />
           </div>
 
           <div className="card p-8 shadow-lg">

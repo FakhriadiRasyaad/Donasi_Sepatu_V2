@@ -34,7 +34,7 @@ export default function HeroSection({ content }: HeroProps) {
   }, [next, images.length])
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-earth-950 via-earth-900 to-brand-950 min-h-[92vh] flex items-center">
+    <section className="relative overflow-hidden bg-gradient-to-br from-earth-950 via-earth-900 to-brand-950 min-h-screen flex items-center">
 
       {/* Background carousel images */}
       {images.length > 0 ? (
@@ -58,7 +58,7 @@ export default function HeroSection({ content }: HeroProps) {
       ) : (
         // Placeholder pattern jika belum ada foto
         <div className="absolute inset-0 opacity-10"
-          style={{ backgroundImage: 'radial-gradient(circle at 25% 25%, #e3701c 0%, transparent 50%), radial-gradient(circle at 75% 75%, #d45712 0%, transparent 50%)' }}
+          style={{ backgroundImage: 'radial-gradient(circle at 25% 25%, #22AF85 0%, transparent 50%), radial-gradient(circle at 75% 75%, #FFC232 0%, transparent 50%)' }}
         />
       )}
 
@@ -88,7 +88,7 @@ export default function HeroSection({ content }: HeroProps) {
 
           {/* CTA Buttons */}
           <div className="mt-10 flex flex-wrap gap-4 animate-fade-up [animation-delay:300ms] opacity-0">
-            <Link href="/auth/register" className="btn-primary px-7 py-3 text-base shadow-lg shadow-brand-900/40">
+            <Link href="/auth/register" className="btn-primary px-7 py-3 text-base shadow-lg shadow-accent-900/30">
               Donasi Sekarang
               <ArrowRight className="h-4 w-4" />
             </Link>
@@ -101,9 +101,9 @@ export default function HeroSection({ content }: HeroProps) {
           {content?.statistik && (
             <div className="mt-14 flex flex-wrap gap-8 animate-fade-up [animation-delay:400ms] opacity-0">
               {[
-                { num: content.statistik.total_donasi,     label: 'Total Donasi'    },
+                { num: content.statistik.total_donasi, label: 'Total Donasi' },
                 { num: content.statistik.total_disalurkan, label: 'Telah Disalurkan' },
-                { num: content.statistik.total_diterima,   label: 'Siap Disalurkan' },
+                { num: content.statistik.total_diterima, label: 'Siap Disalurkan' },
               ].map(({ num, label }) => (
                 <div key={label}>
                   <div className="text-3xl font-bold text-white">{num.toLocaleString('id-ID')}+</div>
@@ -133,7 +133,7 @@ export default function HeroSection({ content }: HeroProps) {
                 onClick={() => goTo(i)}
                 className={cn(
                   'h-2 rounded-full transition-all duration-300',
-                  i === current ? 'w-6 bg-brand-400' : 'w-2 bg-white/30 hover:bg-white/50'
+                  i === current ? 'w-6 bg-accent-400' : 'w-2 bg-white/30 hover:bg-white/50'
                 )}
               />
             ))}

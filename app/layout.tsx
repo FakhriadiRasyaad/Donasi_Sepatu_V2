@@ -23,8 +23,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${jakarta.variable} ${playfair.variable}`}>
-      <body className="min-h-screen">
+    <html lang="id" className={`${jakarta.variable} ${playfair.variable}`} suppressHydrationWarning>
+      <body className="min-h-screen" suppressHydrationWarning>
         {children}
         <Toaster
           position="top-right"

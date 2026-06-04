@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { ShoppingBag, Heart } from 'lucide-react'
+import Image from 'next/image'
+import { Heart } from 'lucide-react'
 
 export default function Footer() {
   return (
@@ -10,12 +11,13 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="h-8 w-8 rounded-lg bg-brand-500 flex items-center justify-center">
-                <ShoppingBag className="h-4 w-4 text-white" />
-              </div>
-              <span className="font-display font-bold text-white text-lg">
-                Sepatu<span className="text-brand-400">Donasi</span>
-              </span>
+              <Image
+                src="/favicon.ico"
+                alt="Sepatu Donasi"
+                width={32}
+                height={32}
+                className="rounded-lg"
+              />
             </div>
             <p className="text-sm leading-relaxed text-earth-400">
               Platform donasi sepatu layak pakai yang menghubungkan donatur dengan mereka yang membutuhkan.
@@ -33,7 +35,7 @@ export default function Footer() {
                 { href: '/auth/login',    label: 'Login' },
               ].map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-earth-400 hover:text-white transition-colors">
+                  <Link href={l.href} className="text-earth-400 hover:text-brand-400 transition-colors">
                     {l.label}
                   </Link>
                 </li>
@@ -56,7 +58,7 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-earth-500">
           <span>© {new Date().getFullYear()} SepatuDonasi. Semua hak dilindungi.</span>
           <span className="flex items-center gap-1">
-            Dibuat dengan <Heart className="h-3 w-3 text-brand-500 fill-brand-500" /> untuk Indonesia
+            Dibuat dengan <Heart className="h-3 w-3 text-accent-400 fill-accent-400" /> untuk Indonesia
           </span>
         </div>
       </div>

@@ -1,5 +1,3 @@
-// store/auth.ts — Zustand store untuk autentikasi
-
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { User } from '@/types'
@@ -17,7 +15,7 @@ export const useAuthStore = create<AuthStore>()(
   persist(
     (set, get) => ({
       token: null,
-      user:  null,
+      user: null,
 
       setAuth: (token, user) => {
         localStorage.setItem('auth_token', token)
@@ -29,13 +27,12 @@ export const useAuthStore = create<AuthStore>()(
         set({ token: null, user: null })
       },
 
-      isAdmin:    () => get().user?.role === 'admin',
+      isAdmin: () => get().user?.role === 'admin',
       isLoggedIn: () => !!get().token,
     }),
     {
-      name: 'auth_user',
-      // Hanya persist user object (token ada di localStorage terpisah)
-      partialize: (state) => ({ user: state.user, token: state.token }),
+      name: 'auth_store',
+      partialize: (state) => ({ token: state.token, user: state.user }),
     }
   )
 )

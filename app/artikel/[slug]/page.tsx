@@ -1,201 +1,185 @@
-// app/artikel/[slug]/page.tsx
-'use client';
+'use client'
 
-import { useEffect } from 'react';
-import Link from 'next/link';
-import { useParams } from 'next/navigation';
-import {
-  Calendar,
-  Eye,
-  User,
-  ArrowLeft,
-  Loader2,
-  Tag as TagIcon,
-} from 'lucide-react';
-import { useArtikelStore } from '@/store/artikel';
-import { storageUrl, ARTICLE_PLACEHOLDER } from '@/lib/image';
+import { useEffect, useState } from 'react'
+import { useParams, notFound } from 'next/navigation'
+import Link from 'next/link'
+import { ArrowLeft, Calendar, User, Tag, Loader2, BookOpen } from 'lucide-react'
+import Navbar from '@/components/layout/Navbar'
+import Footer from '@/components/layout/Footer'
+import api from '@/lib/api'
+
+interface Article {
+  id: number
+  judul: string
+  slug: string
+  foto_url: string | null
+  ringkasan: string | null
+  konten: string
+  kategori: string
+  author: string | null
+  published_at: string | null
+}
 
 function formatTanggal(value: string | null): string {
-  if (!value) return '-';
+  if (!value) return '-'
   return new Date(value).toLocaleDateString('id-ID', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+  })
 }
 
 export default function ArtikelDetailPage() {
-  const params = useParams();
-  const slug = typeof params.slug === 'string' ? params.slug : '';
-
-  const {
-    currentArticle,
-    relatedArticles,
-    loading,
-    error,
-    fetchArticleBySlug,
-    clearCurrentArticle,
-  } = useArtikelStore();
+  const params = useParams()
+  const slug = params?.slug as string
+  const [article, setArticle] = useState<Article | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [notFound404, setNotFound404] = useState(false)
 
   useEffect(() => {
-    if (slug) fetchArticleBySlug(slug);
-    return () => clearCurrentArticle();
-  }, [slug, fetchArticleBySlug, clearCurrentArticle]);
+    if (!slug) return
+    api.get(`/articles/${slug}`)
+      .then((r) => setArticle(r.data.data.article))
+      .catch(() => setNotFound404(true))
+      .finally(() => setLoading(false))
+  }, [slug])
 
-  // ── Loading ──────────────────────────────────────────────
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-stone-50">
-        <Loader2 className="h-8 w-8 animate-spin text-brand-500" />
-      </main>
-    );
+      <div className="flex flex-col min-h-screen">
+        <Navbar />
+        <main className="flex-1 flex items-center justify-center">
+          <Loader2 className="h-8 w-8 animate-spin text-brand-500" />
+        </main>
+        <Footer />
+      </div>
+    )
   }
 
-  // ── Error / not found ────────────────────────────────────
-  if (error || !currentArticle) {
+  if (notFound404 || !article) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-stone-50 px-4 text-center">
-        <p className="font-display text-2xl font-bold text-earth-900">
-          Artikel tidak ditemukan
-        </p>
-        <p className="mt-2 text-earth-600">
-          {error ?? 'Artikel yang kamu cari mungkin sudah dihapus.'}
-        </p>
-        <Link
-          href="/artikel"
-          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Kembali ke daftar artikel
-        </Link>
-      </main>
-    );
+      <div className="flex flex-col min-h-screen">
+        <Navbar />
+        <main className="flex-1 flex items-center justify-center">
+          <div className="text-center">
+            <BookOpen className="h-16 w-16 text-earth-300 mx-auto mb-4" />
+            <h1 className="text-2xl font-bold text-earth-900">Artikel tidak ditemukan</h1>
+            <Link href="/artikel" className="mt-4 inline-block text-brand-500 hover:underline">
+              Kembali ke Artikel
+            </Link>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    )
   }
 
-  const article = currentArticle;
+  const paragraphs = article.konten.split('\n\n').filter(Boolean)
 
   return (
-    <main className="min-h-screen bg-stone-50 pb-16">
-      {/* ── Featured image ─────────────────────────────────── */}
-      <div className="relative h-64 w-full overflow-hidden bg-earth-100 sm:h-80 md:h-96">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={storageUrl(article.featured_image) ?? ARTICLE_PLACEHOLDER}
-          alt={article.title}
-          className="h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-earth-900/70 to-transparent" />
-      </div>
+    <div className="flex flex-col min-h-screen">
+      <Navbar />
+      <main className="flex-1 bg-stone-50">
 
-      <article className="mx-auto -mt-20 max-w-3xl px-4">
-        <div className="rounded-xl border border-earth-200 bg-white p-6 sm:p-10">
-          {/* Kembali */}
+        {/* Hero foto */}
+        {article.foto_url && (
+          <div className="relative h-[380px] w-full bg-earth-900 overflow-hidden">
+            <img
+              src={article.foto_url}
+              alt={article.judul}
+              className="w-full h-full object-cover opacity-75"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-earth-950/80 to-transparent" />
+          </div>
+        )}
+
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 py-12">
+
+          {/* Back */}
           <Link
             href="/artikel"
-            className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-earth-600 transition hover:text-brand-600"
+            className="inline-flex items-center gap-2 text-sm text-earth-500 hover:text-brand-500 transition-colors mb-8"
           >
-            <ArrowLeft className="h-4 w-4" />
-            Semua artikel
+            <ArrowLeft className="h-4 w-4" /> Kembali ke Artikel
           </Link>
 
-          {/* Kategori */}
-          {article.category && (
-            <Link
-              href={`/artikel?category=${article.category.slug}`}
-              className="mb-3 inline-block rounded-full bg-brand-500/10 px-3 py-1 text-xs font-medium text-brand-600 transition hover:bg-brand-500/20"
-            >
-              {article.category.name}
-            </Link>
-          )}
-
-          {/* Judul */}
-          <h1 className="font-display text-2xl font-bold leading-tight text-earth-900 sm:text-3xl md:text-4xl">
-            {article.title}
-          </h1>
-
-          {/* Meta */}
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-earth-100 pb-6 text-sm text-earth-400">
-            {article.user && (
+          {/* Header */}
+          <div className="mb-8">
+            <span className="badge bg-brand-100 text-brand-700 capitalize inline-flex items-center gap-1 mb-4">
+              <Tag className="h-3 w-3" /> {article.kategori}
+            </span>
+            <h1 className="font-display text-3xl sm:text-4xl font-bold text-earth-900 leading-tight mb-4">
+              {article.judul}
+            </h1>
+            <div className="flex flex-wrap items-center gap-4 text-sm text-earth-400 pb-6 border-b border-earth-200">
+              {article.author && (
+                <span className="flex items-center gap-1.5">
+                  <User className="h-4 w-4" /> {article.author}
+                </span>
+              )}
               <span className="flex items-center gap-1.5">
-                <User className="h-4 w-4" />
-                {article.user.name}
+                <Calendar className="h-4 w-4" /> {formatTanggal(article.published_at)}
               </span>
-            )}
-            <span className="flex items-center gap-1.5">
-              <Calendar className="h-4 w-4" />
-              {formatTanggal(article.published_at)}
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Eye className="h-4 w-4" />
-              {article.views} kali dilihat
-            </span>
+            </div>
           </div>
 
-          {/* Excerpt */}
-          {article.excerpt && (
-            <p className="mt-6 text-lg italic leading-relaxed text-earth-600">
-              {article.excerpt}
-            </p>
-          )}
-
-          {/* Konten — HTML dari TipTap */}
-          <div
-            className="prose prose-stone mt-6 max-w-none prose-headings:font-display prose-headings:text-earth-900 prose-p:text-earth-600 prose-a:text-brand-600 prose-strong:text-earth-900 prose-img:rounded-xl"
-            dangerouslySetInnerHTML={{ __html: article.content }}
-          />
-
-          {/* Tags */}
-          {article.tags && article.tags.length > 0 && (
-            <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-earth-100 pt-6">
-              <TagIcon className="h-4 w-4 text-earth-400" />
-              {article.tags.map((tag) => (
-                <Link
-                  key={tag.id}
-                  href={`/artikel?tag=${tag.slug}`}
-                  className="rounded-full bg-earth-100 px-3 py-1 text-xs font-medium text-earth-600 transition hover:bg-earth-200"
-                >
-                  #{tag.name}
-                </Link>
-              ))}
+          {/* Ringkasan */}
+          {article.ringkasan && (
+            <div className="mb-8 p-5 rounded-2xl bg-brand-50 border-l-4 border-brand-400">
+              <p className="text-earth-700 leading-relaxed font-medium italic">
+                {article.ringkasan}
+              </p>
             </div>
           )}
+
+          {/* Konten */}
+          <div className="space-y-5">
+            {paragraphs.map((para, i) => {
+              if (para.startsWith('# ')) {
+                return (
+                  <h1 key={i} className="font-display text-3xl font-bold text-earth-900 mt-8 mb-3">
+                    {para.replace('# ', '')}
+                  </h1>
+                )
+              }
+              if (para.startsWith('## ')) {
+                return (
+                  <h2 key={i} className="font-display text-2xl font-bold text-earth-900 mt-6 mb-3">
+                    {para.replace('## ', '')}
+                  </h2>
+                )
+              }
+              if (para.startsWith('- ')) {
+                const items = para.split('\n').filter((l) => l.startsWith('- '))
+                return (
+                  <ul key={i} className="space-y-2 pl-4">
+                    {items.map((item, j) => (
+                      <li key={j} className="flex gap-2 text-earth-700 leading-relaxed">
+                        <span className="mt-2 h-1.5 w-1.5 rounded-full bg-brand-500 flex-shrink-0" />
+                        {item.replace('- ', '')}
+                      </li>
+                    ))}
+                  </ul>
+                )
+              }
+              return (
+                <p key={i} className="text-earth-700 leading-relaxed text-[17px]">
+                  {para}
+                </p>
+              )
+            })}
+          </div>
+
+          {/* Footer artikel */}
+          <div className="mt-12 pt-8 border-t border-earth-200 flex items-center justify-between">
+            <Link href="/artikel" className="btn-secondary text-sm">
+              <ArrowLeft className="h-4 w-4" /> Artikel Lainnya
+            </Link>
+            <Link href="/auth/register" className="btn-primary text-sm">
+              Ikut Donasi Sekarang
+            </Link>
+          </div>
         </div>
-
-        {/* ── Artikel terkait ──────────────────────────────── */}
-        {relatedArticles.length > 0 && (
-          <section className="mt-12">
-            <h2 className="mb-5 font-display text-xl font-bold text-earth-900">
-              Artikel Terkait
-            </h2>
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-              {relatedArticles.map((rel) => (
-                <Link
-                  key={rel.id}
-                  href={`/artikel/${rel.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-xl border border-earth-200 bg-white transition hover:-translate-y-1 hover:shadow-md"
-                >
-                  <div className="aspect-video overflow-hidden bg-earth-100">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={storageUrl(rel.featured_image) ?? ARTICLE_PLACEHOLDER}
-                      alt={rel.title}
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <h3 className="line-clamp-2 font-display text-sm font-semibold text-earth-900 group-hover:text-brand-600">
-                      {rel.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs text-earth-400">
-                      {formatTanggal(rel.published_at)}
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-      </article>
-    </main>
-  );
+      </main>
+      <Footer />
+    </div>
+  )
 }

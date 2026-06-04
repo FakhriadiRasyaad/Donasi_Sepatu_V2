@@ -22,7 +22,7 @@ interface DashboardData {
 
 export default function DashboardPage() {
   const { user } = useAuthStore()
-  const [data, setData]       = useState<DashboardData | null>(null)
+  const [data, setData] = useState<DashboardData | null>(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -30,7 +30,7 @@ export default function DashboardPage() {
   }, [])
 
   const streak = data?.streak
-  const DAYS   = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min']
+  const DAYS = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min']
 
   return (
     <div className="p-8 max-w-5xl mx-auto">
@@ -52,7 +52,7 @@ export default function DashboardPage() {
             </h2>
           </div>
           {streak?.streak_done && !streak?.reward_claimed && (
-            <Link href="/dashboard/reward" className="rounded-xl bg-white text-brand-600 px-4 py-2 text-sm font-bold hover:bg-brand-50 transition-colors shadow">
+            <Link href="/dashboard/reward" className="rounded-xl bg-accent-400 text-earth-950 px-4 py-2 text-sm font-bold hover:bg-accent-300 transition-colors shadow">
               🎁 Klaim Reward!
             </Link>
           )}
@@ -61,9 +61,9 @@ export default function DashboardPage() {
         {/* 7-day calendar */}
         <div className="grid grid-cols-7 gap-2">
           {DAYS.map((day, i) => {
-            const hariKe    = i + 1
-            const isDone    = streak?.checked_days?.includes(hariKe) ?? false
-            const isToday   = !isDone && (streak?.hari_selesai ?? 0) === i
+            const hariKe = i + 1
+            const isDone = streak?.checked_days?.includes(hariKe) ?? false
+            const isToday = !isDone && (streak?.hari_selesai ?? 0) === i
             return (
               <div key={day} className="flex flex-col items-center gap-1.5">
                 <span className="text-xs text-brand-200">{day}</span>
@@ -72,8 +72,8 @@ export default function DashboardPage() {
                   isDone
                     ? 'bg-white text-brand-600 shadow-sm'
                     : isToday
-                    ? 'bg-brand-400 text-white ring-2 ring-white/50 animate-pulse'
-                    : 'bg-brand-600/50 text-brand-200'
+                      ? 'bg-brand-400 text-white ring-2 ring-white/50 animate-pulse'
+                      : 'bg-brand-600/50 text-brand-200'
                 )}>
                   {isDone ? '✓' : hariKe}
                 </div>
@@ -101,9 +101,9 @@ export default function DashboardPage() {
       {/* Quick actions */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
         {[
-          { href: '/dashboard/checkin',  icon: CheckSquare, label: 'Check-in Sekarang', desc: 'Upload foto sepatu harianmu',  color: 'text-green-600',  bg: 'bg-green-50'  },
-          { href: '/dashboard/donasi',   icon: Package,     label: 'Donasi Sepatu',     desc: 'Kirim sepatu layak pakaimu',  color: 'text-blue-600',   bg: 'bg-blue-50'   },
-          { href: '/dashboard/reward',   icon: Gift,        label: 'Lihat Reward',      desc: 'Cek reward yang tersedia',    color: 'text-brand-600',  bg: 'bg-brand-50'  },
+          { href: '/dashboard/checkin', icon: CheckSquare, label: 'Check-in Sekarang', desc: 'Upload foto sepatu harianmu', color: 'text-green-600', bg: 'bg-green-50' },
+          { href: '/dashboard/donasi', icon: Package, label: 'Donasi Sepatu', desc: 'Kirim sepatu layak pakaimu', color: 'text-blue-600', bg: 'bg-blue-50' },
+          { href: '/dashboard/reward', icon: Gift, label: 'Lihat Reward', desc: 'Cek reward yang tersedia', color: 'text-brand-600', bg: 'bg-brand-50' },
         ].map(({ href, icon: Icon, label, desc, color, bg }) => (
           <Link key={href} href={href} className="card p-5 hover:shadow-md transition-all group">
             <div className={`h-10 w-10 rounded-xl ${bg} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform`}>

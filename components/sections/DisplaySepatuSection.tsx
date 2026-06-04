@@ -10,7 +10,7 @@ interface Props {
 
 export default function DisplaySepatuSection({ sepatu }: Props) {
   return (
-    <section id="donasi" className="py-24 bg-stone-50">
+    <section id="donasi" className="py-24 bg-earth-50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
